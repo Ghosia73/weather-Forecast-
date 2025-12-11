@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-Day Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header / Search -->
+        <header class="glass-panel">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="city-search" placeholder="Search city..." autocomplete="off">
+                <button id="location-btn" title="Use My Location"><i class="fas fa-location-arrow"></i></button>
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="controls">
+                <button id="unit-toggle" class="icon-btn" title="Toggle Units">°C</button>
+                <button id="fav-toggle" class="icon-btn" title="Favorites"><i class="fas fa-star"></i></button>
+            </div>
+        </header>
+
+        <!-- Favorites Panel (Hidden by default) -->
+        <div id="favorites-panel" class="glass-panel hidden">
+            <h3>Favorite Cities</h3>
+            <ul id="favorites-list">
+                <!-- Favorites injected here -->
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Current Weather -->
+            <section id="current-weather" class="glass-panel">
+                <div class="current-header">
+                    <h1 id="city-name">--</h1>
+                    <p id="current-date">--</p>
+                </div>
+                <div class="current-body">
+                    <div class="temp-container">
+                        <img id="current-icon" src="" alt="" class="weather-icon-large">
+                        <span id="current-temp">--°</span>
+                    </div>
+                    <div class="current-details">
+                        <p id="current-desc">--</p>
+                        <div class="details-grid">
+                            <span><i class="fas fa-tint"></i> <span id="humidity">--%</span></span>
+                            <span><i class="fas fa-wind"></i> <span id="wind-speed">--</span></span>
+                        </div>
+                    </div>
+                    <button id="add-fav-btn" class="icon-btn-small"><i class="far fa-star"></i> Save</button>
+                </div>
+            </section>
+
+            <!-- 7-Day Forecast -->
+            <section id="forecast-container">
+                <h2>7-Day Outlook</h2>
+                <div class="forecast-grid" id="forecast-grid">
+                    <!-- Forecast cards injected here -->
+                    <div class="loading-msg">Search for a city to see the forecast.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
